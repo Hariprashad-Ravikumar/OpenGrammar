@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OpenGrammar settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../../icons/icon48.png" alt="" width="36" height="36">
+      <div>
+        <h1>OpenGrammar settings</h1>
+        <p class="muted">Changes save as you make them.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Grammar and spelling server (LanguageTool)</h2>
+      <label>Address <input id="languageToolUrl" placeholder="http://localhost:8081"></label>
+      <div class="grid">
+        <label>Language
+          <select id="language">
+            <option value="auto">Detect automatically</option>
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="en-CA">English (Canada)</option>
+            <option value="en-AU">English (Australia)</option>
+            <option value="de-DE">German</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+            <option value="pt-BR">Portuguese (Brazil)</option>
+            <option value="nl">Dutch</option>
+          </select>
+        </label>
+        <label>Preferred English when detecting
+          <select id="preferredVariants">
+            <option value="en-US">US</option>
+            <option value="en-GB">UK</option>
+            <option value="en-CA">Canada</option>
+            <option value="en-AU">Australia</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" id="testLt">Test connection</button> <span id="ltResult" class="muted"></span>
+    </section>
+
+    <section>
+      <h2>AI rewrites and tone (Ollama)</h2>
+      <label>Address <input id="ollamaUrl" placeholder="http://localhost:11434"></label>
+      <label>Model
+        <input id="ollamaModel" list="models" placeholder="llama3.2:3b">
+        <datalist id="models"></datalist>
+      </label>
+      <p class="muted">Any chat model works. Small ones such as llama3.2:3b or qwen2.5:3b run on a laptop CPU; larger ones give better rewrites.</p>
+      <button type="button" id="testOl">Test connection</button> <span id="olResult" class="muted"></span>
+    </section>
+
+    <section>
+      <h2>Checks</h2>
+      <div class="checks">
+        <label><input type="checkbox" data-rule="spelling"> Spelling</label>
+        <label><input type="checkbox" data-rule="grammar"> Grammar</label>
+        <label><input type="checkbox" data-rule="punctuation"> Punctuation and typography</label>
+        <label><input type="checkbox" data-rule="confusedWords"> Commonly confused words</label>
+        <label><input type="checkbox" data-rule="languageToolStyle"> LanguageTool style hints</label>
+        <label><input type="checkbox" data-rule="passiveVoice"> Passive voice</label>
+        <label><input type="checkbox" data-rule="wordyPhrases"> Wordy phrases</label>
+        <label><input type="checkbox" data-rule="hedging"> Hedging words ("I think", "maybe")</label>
+        <label><input type="checkbox" data-rule="longSentences"> Long sentences</label>
+      </div>
+      <div class="grid">
+        <label>Long sentence means more than <input type="number" id="longSentenceWords" min="10" max="100"> words</label>
+        <label>Serial (Oxford) comma
+          <select id="oxfordComma">
+            <option value="off">No preference</option>
+            <option value="require">Always use it</option>
+            <option value="avoid">Never use it</option>
+          </select>
+        </label>
+      </div>
+      <label>Checks you turned off <span class="muted">(click one to turn it back on)</span></label>
+      <div id="disabledRules" class="pills"></div>
+    </section>
+
+    <section>
+      <h2>Where it runs</h2>
+      <label><input type="checkbox" id="enabled"> Check my writing on websites</label>
+      <label><input type="checkbox" id="checkSingleLineInputs"> Also check single-line text boxes</label>
+      <label><input type="checkbox" id="respectSpellcheckOff"> Skip fields where the site turned spell check off</label>
+      <div class="grid">
+        <label>Skip fields shorter than <input type="number" id="minFieldHeight" min="0" max="200"> px</label>
+        <label>Wait after typing <input type="number" id="checkDelayMs" min="200" max="5000" step="100"> ms</label>
+      </div>
+      <label>Sites to skip (one per line)<textarea id="disabledSites" rows="3" placeholder="docs.example.com"></textarea></label>
+    </section>
+
+    <section>
+      <h2>Personal dictionary</h2>
+      <p class="muted">Words here are never marked as misspelled.</p>
+      <div class="row">
+        <input id="newWord" placeholder="Add a word">
+        <button type="button" id="addWord">Add</button>
+      </div>
+      <div id="words" class="pills"></div>
+      <details>
+        <summary>Import or export</summary>
+        <textarea id="bulk" rows="4" placeholder="One word per line"></textarea>
+        <div class="row">
+          <button type="button" id="importWords">Add these words</button>
+          <button type="button" id="exportWords" class="secondary">Show my list</button>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <p>OpenGrammar reads the text in the field you are typing in and sends it only to the two servers above. With the default addresses, both run on your own computer. There is no account, no analytics and no tracking. If you point an address at another machine, your text goes to that machine.</p>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

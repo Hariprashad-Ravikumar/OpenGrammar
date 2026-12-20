@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OpenGrammar</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon32.png" alt="" width="22" height="22">
+    <h1>OpenGrammar</h1>
+    <button id="options" class="link" type="button">Settings</button>
+  </header>
+
+  <section class="status">
+    <div><span class="led" id="lt-led"></span> LanguageTool <span id="lt-text" class="muted">checking…</span></div>
+    <div><span class="led" id="ol-led"></span> Ollama <span id="ol-text" class="muted">checking…</span></div>
+  </section>
+
+  <section class="toggles">
+    <label><input type="checkbox" id="enabled"> Check my writing everywhere</label>
+    <label><input type="checkbox" id="site"> Check on <b id="host">this site</b></label>
+  </section>
+
+  <section class="cite">
+    <h2>Cite this page</h2>
+    <div class="grid">
+      <label>Style
+        <select id="style">
+          <option value="apa">APA 7</option>
+          <option value="mla">MLA 9</option>
+          <option value="chicago">Chicago 17</option>
+        </select>
+      </label>
+      <label>Type
+        <select id="type">
+          <option value="webpage">Web page</option>
+          <option value="article">Journal article</option>
+          <option value="book">Book</option>
+        </select>
+      </label>
+    </div>
+    <details>
+      <summary>Edit details</summary>
+      <label>Authors (one per line)<textarea id="authors" rows="2"></textarea></label>
+      <label>Title<input id="title"></label>
+      <label>Site, journal or series<input id="container"></label>
+      <div class="grid">
+        <label>Published<input id="date" placeholder="2024-03-05"></label>
+        <label>Publisher<input id="publisher"></label>
+      </div>
+      <div class="grid three">
+        <label>Volume<input id="volume"></label>
+        <label>Issue<input id="issue"></label>
+        <label>Pages<input id="pages"></label>
+      </div>
+      <label>DOI<input id="doi"></label>
+      <label>URL<input id="url"></label>
+    </details>
+    <div id="citation" class="citation" aria-live="polite"></div>
+    <div class="row">
+      <button id="copy" type="button">Copy citation</button>
+      <span id="copied" class="muted"></span>
+    </div>
+  </section>
+
+  <footer class="muted">Everything runs on your computer. Nothing is sent to anyone else.</footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

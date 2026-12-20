@@ -1,0 +1,21 @@
+body { margin: 0; background: #f6f7f9; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2330; }
+main { max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; }
+header { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+section { background: #fff; border: 1px solid #e3e5ea; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+label { display: block; margin: 8px 0; }
+input:not([type=checkbox]), select, textarea { display: block; width: 100%; box-sizing: border-box; border: 1px solid #d7dae1; border-radius: 8px; padding: 7px 9px; font: 14px system-ui, sans-serif; margin-top: 3px; background: #fff; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.checks label { margin: 4px 0; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row input { margin: 0; }
+button { border: 0; border-radius: 8px; padding: 7px 14px; background: #4f46e5; color: #fff; font: 600 13px system-ui, sans-serif; cursor: pointer; }
+button.secondary { background: #fff; color: #4f46e5; border: 1px solid #c9c6f5; }
+.muted { color: #6b7180; font-size: 13px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.pill { border: 1px solid #d7dae1; background: #fff; color: #1f2330; border-radius: 999px; padding: 3px 10px; font: 500 13px system-ui, sans-serif; }
+.pill:hover { border-color: #e5484d; color: #e5484d; text-decoration: line-through; }
+.ok { color: #1f9d63; } .bad { color: #b42318; }
+details summary { cursor: pointer; color: #4f46e5; margin: 8px 0; }
