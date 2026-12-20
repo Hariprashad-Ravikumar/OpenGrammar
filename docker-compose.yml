@@ -1,0 +1,29 @@
+# Local servers for OpenGrammar.
+#   docker compose up -d            -> LanguageTool on http://localhost:8081
+#   docker compose --profile ai up -d -> also Ollama on http://localhost:11434
+services:
+  languagetool:
+    image: erikvl87/languagetool:latest
+    container_name: opengrammar-languagetool
+    ports:
+      - "127.0.0.1:8081:8010"
+    environment:
+      Java_Xms: 512m
+      Java_Xmx: 1g
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: opengrammar-ollama
+    profiles: ["ai"]
+    ports:
+      - "127.0.0.1:11434:11434"
+    environment:
+      # Lets the browser extension call Ollama.
+      OLLAMA_ORIGINS: "chrome-extension://*"
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama:

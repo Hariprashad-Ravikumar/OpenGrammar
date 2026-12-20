@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OpenGrammar test page</title>
+  <style>
+    body { font: 16px/1.6 system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1f2330; }
+    textarea, .editor { width: 100%; box-sizing: border-box; min-height: 150px; padding: 12px 14px; border: 1px solid #cfd3da; border-radius: 10px; font: inherit; }
+    .editor { outline: none; }
+    h2 { margin-top: 32px; font-size: 18px; }
+    p.hint { color: #6b7180; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>OpenGrammar test page</h1>
+  <p class="hint">Open this file in Chrome with the extension loaded and LanguageTool running. Click into a box to see suggestions.</p>
+
+  <h2>Plain text box</h2>
+  <textarea>Their going to recieve the the package tomorow. In order to save time, the report was written by the team before the meeting. I think we should maybe send it to Alex, Priya and Sam.</textarea>
+
+  <h2>Rich text editor</h2>
+  <div class="editor" contenteditable="true"><p>Hi team,</p><p>Due to the fact that the build was broke yesterday, the release is delayed untill friday. Each and every test will be rerun prior to the release.</p></div>
+</body>
+</html>

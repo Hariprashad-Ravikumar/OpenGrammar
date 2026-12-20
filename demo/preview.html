@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OpenGrammar UI preview</title>
+  <style>
+    body { font: 16px/1.6 system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1f2330; }
+    textarea { width: 100%; box-sizing: border-box; min-height: 170px; padding: 12px 14px; border: 1px solid #cfd3da; border-radius: 10px; font: inherit; }
+    p.hint { color: #6b7180; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Draft</h1>
+  <p class="hint">UI preview without installing the extension. See demo/preview-stub.js for setup.</p>
+  <textarea id="draft">Their going to recieve the the package tomorow. In order to save time, the report was written by the team before the meeting. I think we should send it to Alex, Priya and Sam.</textarea>
+  <script type="module">
+    import './preview-stub.js';
+    await import('../src/content/main.js');
+  </script>
+</body>
+</html>
