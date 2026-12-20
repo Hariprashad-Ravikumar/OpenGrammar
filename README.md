@@ -163,7 +163,7 @@ npm run package          # dist/opengrammar-<version>.zip
 
 To work on the in-page UI without reloading the extension, start LanguageTool with `--allow-origin "*"`, serve the repo root (`npx http-server .`) and open `/demo/preview.html`. A small stand-in for the `chrome.*` APIs in `demo/preview-stub.js` lets the real content script run in a normal tab.
 
-CI runs lint, the manifest check and the tests on Node 20 and 22, runs the integration test against a LanguageTool container, and uploads the packaged extension.
+CI runs lint, the manifest check and the tests on Node 22 and 24, runs the integration test against a LanguageTool container, and uploads the packaged extension.
 
 Issues and pull requests are welcome.
 
