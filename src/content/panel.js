@@ -342,7 +342,6 @@ export class Panel {
 
   // ---- Write ----
   renderWrite(body) {
-    const t = this.target;
     const s = this.app.session;
     const prompt = h('textarea', { class: 'in', placeholder: 'What should I write? For example: a polite reply declining the meeting, or three title ideas for this post.' });
     const useContext = h('input', { type: 'checkbox', checked: true });
@@ -356,6 +355,8 @@ export class Panel {
         const context = useContext.checked && s ? s.adapter.getText().slice(-4000) : '';
         const res = await this.app.ai('draft', { instruction: prompt.value.trim(), context });
         clear(out).appendChild(h('div', { class: 'ai' }, res.text));
+        this.syncTarget();
+        const t = this.target;
         const insertAt = t && t.selection ? t : { start: t ? t.end : 0, end: t ? t.end : 0, text: '' };
         out.appendChild(
           h('div', { class: 'row' },
