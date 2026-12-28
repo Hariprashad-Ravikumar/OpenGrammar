@@ -60,17 +60,19 @@ You need Chrome or another Chromium browser (Edge, Brave, Arc), plus LanguageToo
 
 ### 1. Get the extension
 
+Download `opengrammar-0.1.0.zip` from the [latest release](https://github.com/Hariprashad-Ravikumar/OpenGrammar/releases/latest) and unzip it.
+
+Or clone the repository, which also has the Docker file and demo page used below:
+
 ```bash
 git clone https://github.com/Hariprashad-Ravikumar/OpenGrammar.git
 ```
-
-Or download the zip from the [latest CI run](https://github.com/Hariprashad-Ravikumar/OpenGrammar/actions/workflows/ci.yml) (artifact `opengrammar-extension`) and unzip it.
 
 ### 2. Load it in Chrome
 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and pick the `OpenGrammar` folder (the one that holds `manifest.json`).
+3. Click **Load unpacked** and pick the folder that holds `manifest.json`.
 4. Pin OpenGrammar from the puzzle-piece menu so the toolbar button is easy to reach.
 
 The settings page opens after install. You can come back to it from the toolbar button.
@@ -80,9 +82,10 @@ The settings page opens after install. You can come back to it from the toolbar 
 With Docker:
 
 ```bash
-cd OpenGrammar
-docker compose up -d
+docker run -d --name opengrammar-languagetool --restart unless-stopped -p 127.0.0.1:8081:8010 erikvl87/languagetool
 ```
+
+Or run `docker compose up -d` in the cloned repository.
 
 That starts LanguageTool on `http://localhost:8081`, the address OpenGrammar uses by default. It listens on your own machine only.
 
@@ -113,7 +116,7 @@ Any chat model works. `llama3.2:3b` and `qwen2.5:3b` run on a laptop CPU. Bigger
 
 ### 5. Try it
 
-Open `demo/index.html` from the repo in Chrome and click into one of the boxes. For pages opened from disk you have to allow it first: open the extension's details in `chrome://extensions` and turn on **Allow access to file URLs**.
+Click into any larger text box on the web and type something with a mistake in it. The repo also has a test page, `demo/index.html`. For pages opened from disk you have to allow it first: open the extension's details in `chrome://extensions` and turn on **Allow access to file URLs**.
 
 ## Privacy
 
