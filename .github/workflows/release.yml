@@ -1,6 +1,6 @@
 name: Release
 
-# Pushing a tag like v0.1.0 publishes the packaged extension as a GitHub release.
+# A new tag like v0.1.0, pushed or made with a release on the website, publishes the packaged extension.
 on:
   push:
     tags: ['v*']
@@ -23,6 +23,10 @@ jobs:
           [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "Tag $GITHUB_REF_NAME does not match $version"; exit 1; }
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - run: npm ci && npm run lint && npm run check:manifest && npm test && npm run package
-      - env:
+      - name: Publish the release, or fill in one made on the website
+        env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "dist/opengrammar-$VERSION.zip" --title "OpenGrammar $VERSION" --notes-file "docs/releases/$VERSION.md"
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --notes ""
+          gh release edit "$GITHUB_REF_NAME" --title "OpenGrammar $VERSION" --notes-file "docs/releases/$VERSION.md"
+          gh release upload "$GITHUB_REF_NAME" "dist/opengrammar-$VERSION.zip" --clobber
