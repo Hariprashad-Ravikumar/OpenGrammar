@@ -1,0 +1,47 @@
+name: Real browser
+
+# Loads the packaged extension in Chromium with real LanguageTool and Ollama servers.
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'manifest.json', 'docker-compose.yml', 'scripts/e2e.mjs', '.github/workflows/e2e.yml']
+  workflow_dispatch:
+    inputs:
+      update_screenshots:
+        description: Commit new README screenshots
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start LanguageTool and Ollama as the README says
+        run: |
+          docker compose --profile ai up -d
+          docker exec opengrammar-ollama ollama pull llama3.2:3b > /dev/null 2>&1
+          for i in $(seq 60); do curl -sf http://localhost:8081/v2/languages > /dev/null && break; sleep 2; done
+          curl -sf http://localhost:11434/api/tags
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: node scripts/package.mjs && node scripts/e2e.mjs shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots
+      - name: Commit the screenshots
+        if: inputs.update_screenshots
+        run: |
+          git config user.name "Hariprashad Ravikumar"
+          git config user.email "109697412+Hariprashad-Ravikumar@users.noreply.github.com"
+          cp shots/*.png docs/
+          git add docs
+          git diff --cached --quiet || (git commit -m "Update screenshots" && git push)
