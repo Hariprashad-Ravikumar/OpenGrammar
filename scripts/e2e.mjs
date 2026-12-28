@@ -37,7 +37,7 @@ await page.route('https://example.com/**', (route) =>
 );
 await page.goto('https://example.com/');
 await page.click('#t');
-await page.keyboard.type('Their going to recieve the package tomorow. In order to save time, I think we should call them first.');
+await page.keyboard.type('We should recieve the package tomorow. In order to save time, I think we should call them first.');
 
 const badge = page.locator('.badge');
 await badge.waitFor();
