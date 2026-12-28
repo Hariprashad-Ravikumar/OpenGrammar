@@ -99,7 +99,7 @@ class Session {
     const { settings, dictionary, dismissed } = this.app;
     this.issues = mergeIssues([...this.lt, ...this.local], { dictionary, dismissed, disabledRuleIds: settings.rules.disabledRuleIds });
     this.app.ui.render();
-    this.app.ui.panel.refresh();
+    this.app.ui.panel.update();
   }
 
   destroy() {
@@ -168,7 +168,7 @@ class App {
     try {
       const res = await send({ type: 'status' });
       this.status = res.status;
-      if (this.ui) this.ui.panel.refresh();
+      if (this.ui) this.ui.panel.update();
     } catch {
       /* the worker may be starting; the next check will update the status */
     }

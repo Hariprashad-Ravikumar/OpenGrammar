@@ -113,6 +113,23 @@ test('a rewrite works on the current text after the text changed with the panel 
   assert.equal(ta.value, 'They are going to receive the package tomorrow.');
 });
 
+test('a background check that finishes during a rewrite does not lose it', async () => {
+  const ta = document.getElementById('t');
+  const text = 'I will receive it.';
+  ta.value = text;
+  ta.setSelectionRange(text.length, text.length);
+  ta.dispatchEvent(new w.InputEvent('input', { bubbles: true }));
+  app.ui.openPanel('rewrite');
+  const root = document.querySelector('opengrammar-root').shadowRoot;
+  [...root.querySelectorAll('.chip')].find((c) => c.textContent === 'Formal').click();
+  app.session.recompute();
+  await wait(30);
+  const replace = [...root.querySelectorAll('.panel button')].find((b) => b.textContent === 'Replace');
+  assert.ok(replace, 'the rewrite still arrives');
+  replace.click();
+  assert.equal(ta.value, 'They are going to receive the package tomorrow.');
+});
+
 test('stale replacements are refused', () => {
   const ta = document.getElementById('t');
   ta.value = 'abc def';

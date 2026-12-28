@@ -97,6 +97,19 @@ export class Panel {
     this.el.style.top = `${clamp(top, 8, innerHeight - 100)}px`;
   }
 
+  /**
+   * Called when a background check or a server ping finishes. Only the review tab shows check results.
+   * Redrawing another tab would throw away a rewrite that is on its way or a request being typed.
+   */
+  update() {
+    if (!this.isOpen) return;
+    const before = this.target;
+    this.syncTarget();
+    if (this.tab === 'review' || (this.tab === 'tone' && this.target !== before)) return this.refresh();
+    const footer = this.el.querySelector('.pf');
+    if (footer) footer.replaceWith(this.renderFooter());
+  }
+
   refresh() {
     if (!this.isOpen) return;
     this.syncTarget();
@@ -209,6 +222,7 @@ export class Panel {
   }
 
   async runRewrite(mode, chip, out) {
+    this.syncTarget();
     const t = this.target;
     for (const c of chip.parentElement.children) c.classList.toggle('on', c === chip);
     clear(out).appendChild(h('div', { class: 'muted' }, 'Rewriting with your local model…'));
@@ -235,6 +249,7 @@ export class Panel {
   }
 
   async runWord(btn, out) {
+    this.syncTarget();
     const t = this.target;
     const s = this.app.session;
     const sentence = sentenceAt(s.adapter.getText(), t.start).text;
