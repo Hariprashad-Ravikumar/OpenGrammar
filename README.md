@@ -17,7 +17,9 @@ Grammar and spelling come from [LanguageTool](https://github.com/languagetool-or
 
 ![Review panel with a writing score and all suggestions](docs/screenshot-review.png)
 
-The screenshots come from `demo/preview.html` talking to a real LanguageTool 6.6 server. Ollama was not running, so the panel footer says the AI is not reachable.
+![A formal rewrite by a local model, ready to replace the text](docs/screenshot-rewrite.png)
+
+The panel screenshots are taken by a [test](scripts/e2e.mjs) that loads the packaged extension in Chromium with real LanguageTool and Ollama servers, types a message and uses both.
 
 ## What it does
 
@@ -159,6 +161,7 @@ npm run lint
 npm run check:manifest   # manifest is valid and every file it names exists
 LT_URL=http://localhost:8081 npm run test:integration   # against a running LanguageTool
 npm run package          # dist/opengrammar-<version>.zip
+node scripts/e2e.mjs     # the packaged extension in real Chromium, see the top of the file
 ```
 
 To work on the in-page UI without reloading the extension, start LanguageTool with `--allow-origin "*"`, serve the repo root (`npx http-server .`) and open `/demo/preview.html`. A small stand-in for the `chrome.*` APIs in `demo/preview-stub.js` lets the real content script run in a normal tab.

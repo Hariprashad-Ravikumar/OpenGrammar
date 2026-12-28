@@ -44,16 +44,28 @@ export class Panel {
 
   open(tab) {
     this.isOpen = true;
-    const s = this.app.session;
-    if (s) {
-      const sel = s.adapter.getSelection();
-      const text = s.adapter.getText();
-      this.target = sel.end > sel.start ? { start: sel.start, end: sel.end, text: text.slice(sel.start, sel.end), selection: true } : { start: 0, end: text.length, text, selection: false };
-    }
+    this.captureTarget();
     this.tab = tab || (this.target && this.target.selection ? 'rewrite' : 'review');
     this.el.style.display = '';
     this.refresh();
     this.position();
+  }
+
+  captureTarget() {
+    const s = this.app.session;
+    if (!s) return;
+    const sel = s.adapter.getSelection();
+    const text = s.adapter.getText();
+    this.target = sel.end > sel.start ? { start: sel.start, end: sel.end, text: text.slice(sel.start, sel.end), selection: true } : { start: 0, end: text.length, text, selection: false };
+  }
+
+  /** The text can change while the panel is open, for example after "Fix all". Work on what is there now. */
+  syncTarget() {
+    const s = this.app.session;
+    const t = this.target;
+    if (!s || !t) return;
+    const text = s.adapter.getText();
+    if (text.slice(t.start, t.end) !== t.text || (!t.selection && t.end !== text.length)) this.captureTarget();
   }
 
   close() {
@@ -87,6 +99,7 @@ export class Panel {
 
   refresh() {
     if (!this.isOpen) return;
+    this.syncTarget();
     clear(this.el);
     const head = h('div', { class: 'ph' }, h('span', { class: 'logo' }, 'OG'), h('span', { class: 'brand' }, 'OpenGrammar'), h('button', { class: 'x', type: 'button', 'aria-label': 'Close', onclick: () => this.close() }, '×'));
     const tabs = h('div', { class: 'tabs', role: 'tablist' });
@@ -204,7 +217,14 @@ export class Panel {
       clear(out).appendChild(h('div', { class: 'ai' }, res.text));
       out.appendChild(
         h('div', { class: 'row' },
-          h('button', { class: 'btn primary', type: 'button', onclick: () => { if (this.app.replaceChecked(t.start, t.end, t.text, res.text)) { this.target = { ...t, end: t.start + res.text.length, text: res.text }; this.refresh(); } } }, 'Replace'),
+          h('button', { class: 'btn primary', type: 'button', onclick: () => {
+            if (this.app.replaceChecked(t.start, t.end, t.text, res.text)) {
+              this.target = { ...t, end: t.start + res.text.length, text: res.text };
+              this.refresh();
+            } else {
+              clear(out).appendChild(h('div', { class: 'err' }, 'Your text changed while this was being written. Pick a style again to use the new text.'));
+            }
+          } }, 'Replace'),
           h('button', { class: 'btn', type: 'button', onclick: () => copy(res.text) }, 'Copy'),
           h('button', { class: 'btn', type: 'button', onclick: () => this.runRewrite(mode, chip, out) }, 'Try again'),
         ),

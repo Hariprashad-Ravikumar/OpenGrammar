@@ -99,6 +99,20 @@ test('a rewrite from the panel replaces the selection', async () => {
   assert.ok(sent.some((m) => m.type === 'ai' && m.task === 'rewrite' && m.payload.mode === 'formal'));
 });
 
+test('a rewrite works on the current text after the text changed with the panel open', async () => {
+  const ta = document.getElementById('t');
+  const set = (v) => { ta.value = v; ta.setSelectionRange(v.length, v.length); ta.dispatchEvent(new w.InputEvent('input', { bubbles: true })); };
+  set('I will recieve it.');
+  app.ui.openPanel('review');
+  set('I will receive it.');
+  const root = document.querySelector('opengrammar-root').shadowRoot;
+  [...root.querySelectorAll('.tab')].find((b) => b.textContent === 'Rewrite').click();
+  [...root.querySelectorAll('.chip')].find((c) => c.textContent === 'Formal').click();
+  await wait(30);
+  [...root.querySelectorAll('.panel button')].find((b) => b.textContent === 'Replace').click();
+  assert.equal(ta.value, 'They are going to receive the package tomorrow.');
+});
+
 test('stale replacements are refused', () => {
   const ta = document.getElementById('t');
   ta.value = 'abc def';
